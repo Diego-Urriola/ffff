@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardín Eterno para Ti</title>
+    <style>
+        :root {
+            --bg-dark: #070a12;
+            --red-glow: rgba(255, 30, 100, 0.7);
+            --blue-glow: rgba(30, 144, 255, 0.7);
+            --gold-glow: rgba(255, 215, 0, 0.4);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* Universo de fondo */
+        .universe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #121829 0%, #03050a 100%);
+            z-index: 1;
+        }
+
+        /* --- CONTENEDOR CENTRAL (PERGAMINO NEÓN) --- */
+        .love-card {
+            position: relative;
+            width: 90%;
+            max-width: 580px;
+            background: rgba(15, 22, 38, 0.8);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7),
+                        0 0 30px rgba(255, 30, 100, 0.15),
+                        0 0 30px rgba(30, 144, 255, 0.15);
+            z-index: 10;
+            text-align: center;
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+        }
+
+        .love-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px var(--gold-glow);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+
+        p.subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* Espacio interactivo para escribir */
+        textarea {
+            width: 100%;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 18px;
+            color: #fff;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            font-style: italic;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        textarea:focus {
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.25), inset 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- SISTEMA DE FLORES MULTIPLICADAS --- */
+        .garden {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Estructura base de los tallos */
+        .stem {
+            position: absolute;
+            background: linear-gradient(to top, #113829, #226f46, #38b473);
+            border-radius: 6px;
+            transform-origin: bottom center;
+        }
+
+        /* --- 1. Flores Principales Inferiores --- */
+        .stem-main-red {
+            bottom: -20px;
+            left: 12%;
+            width: 10px;
+            height: 340px;
+            animation: windSway 4s ease-in-out infinite alternate;
+        }
+
+        .stem-main-blue {
+            bottom: -20px;
+            right: 12%;
+            width: 10px;
+            height: 380px;
+            animation: windSway 4.6s ease-in-out infinite alternate-reverse;
+        }
+
+        /* --- 2. Flores Medianas Superiores (Cuelgan) --- */
+        .stem-top-red {
+            top: -40px;
+            left: 20%;
+            width: 6px;
+            height: 180px;
+            transform-origin: top center;
+            animation: hangingSway 5s ease-in-out infinite alternate;
+        }
+
+        .stem-top-blue {
+            top: -40px;
+            right: 20%;
+            width: 6px;
+            height: 210px;
+            transform-origin: top center;
+            animation: hangingSway 5.5s ease-in-out infinite alternate-reverse;
+        }
+
+        /* --- 3. Capullos Pequeños Extras --- */
+        .stem-small-red {
+            bottom: -20px;
+            left: 30%;
+            width: 6px;
+            height: 160px;
+            animation: windSway 3.5s ease-in-out infinite alternate;
+        }
+
+        .stem-small-blue {
+            bottom: -20px;
+            right: 32%;
+            width: 6px;
+            height: 190px;
+            animation: windSway 3.8s ease-in-out infinite alternate-reverse;
+        }
+
+        /* --- DISEÑO DE LAS CABEZAS DE LAS FLORES --- */
+        .flower-head {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+        }
+        /* Ajuste para las flores colgantes de arriba */
+        .stem-top-red .flower-head, .stem-top-blue .flower-head {
+            bottom: -40px;
+            top: auto;
+        }
+        /* Ajuste para las de abajo */
+        .stem-main-red .flower-head, .stem-main-blue .flower-head,
+        .stem-small-red .flower-head, .stem-small-blue .flower-head {
+            top: -40px;
+        }
+
+        /* Escala para variedad de tamaños */
+        .stem-small-red .flower-head, .stem-small-blue .flower-head {
+            transform: translateX(-50%) scale(0.65);
+        }
+        .stem-top-red .flower-head, .stem-top-blue .flower-head {
+            transform: translateX(-50%) scale(0.85);
+        }
+
+        /* Pétalos Orgánicos */
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            left: 20px;
+            transform-origin: bottom center;
+        }
+
+        /* Paletas de color ultra brillantes */
+        .red-flower .petal {
+            background: linear-gradient(to top, #bd0026, #ff2957, #ff6b8b);
+            box-shadow: 0 0 25px var(--red-glow);
+        }
+
+        .blue-flower .petal {
+            background: linear-gradient(to top, #0052d4, #4364f7, #6fb1fc);
+            box-shadow: 0 0 25px var(--blue-glow);
+        }
+
+        /* Distribución geométrica de pétalos */
+        .p-1 { transform: rotate(0deg); }
+        .p-2 { transform: rotate(40deg); }
+        .p-3 { transform: rotate(-40deg); }
+        .p-4 { transform: rotate(80deg); }
+        .p-5 { transform: rotate(-80deg); }
+        .p-6 { transform: rotate(120deg); opacity: 0.8; }
+        .p-7 { transform: rotate(-120deg); opacity: 0.8; }
+
+        /* Centro de oro de la flor */
+        .center-gold {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle, #fff 20%, #ffdf00 100%);
+            border-radius: 50%;
+            top: 22px;
+            left: 29px;
+            box-shadow: 0 0 20px #ffdf00, 0 0 40px #ffdf00;
+            z-index: 8;
+        }
+
+        /* Hojas de los tallos */
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 16px;
+            background: #1e633f;
+            border-radius: 15px 0;
+        }
+        .l-left { left: -22px; transform: rotate(-35deg); }
+        .l-right { right: -22px; transform: rotate(215deg); }
+
+        /* --- ANIMACIONES DE MOVIMIENTO ORGÁNICO --- */
+        @keyframes windSway {
+            0% { transform: rotate(-6deg) skewX(-3deg); }
+            100% { transform: rotate(6deg) skewX(3deg); }
+        }
+
+        @keyframes hangingSway {
+            0% { transform: rotate(-8deg); }
+            100% { transform: rotate(8deg); }
+        }
+
+        /* Luces mágicas voladoras */
+        .magic-light {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: riseUp 7s linear infinite;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(105vh) translateX(0) scale(0); opacity: 0; }
+            30% { opacity: 0.7; }
+            70% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) translateX(50px) scale(1.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="universe" id="universeBg"></div>
+
+    <div class="garden">
+        
+        <div class="stem stem-main-red red-flower">
+            <div class="leaf l-left" style="top: 60px;"></div>
+            <div class="leaf l-right" style="top: 140px;"></div>
+            <div class="flower-head">
+                <div class="petal p-1"></div><div class="petal p-2"></div><div class="petal p-3"></div>
+                <div class="petal p-4"></div><div class="petal p-5"></div><div class="petal p-6"></div><div class="petal p-7"></div>
+                <div class="center-gold"></div>
+            </div>
+        </div>
+
+        <div class="stem stem-main-blue blue-flower">
+            <div class="leaf l-right" style="top: 80px;"></div>
+            <div class="leaf l-left" style="top: 170px;"></div>
+            <div class="flower-head">
+                <div class="petal p-1"></div><div class="petal p-2"></div><div class="petal p-3"></div>
+                <div class="petal p-4"></div><div class="petal p-5"></div><div class="petal p-6"></div><div class="petal p-7"></div>
+                <div class="center-gold"></div>
+            </div>
+        </div>
+
+        <div class="stem stem-top-red red-flower">
+            <div class="leaf l-left" style="bottom: 40px;"></div>
+            <div class="flower-head">
+                <div class="petal p-1"></div><div class="petal p-2"></div><div class="petal p-3"></div>
+                <div class="petal p-4"></div><div class="petal p-5"></div>
+                <div class="center-gold"></div>
+            </div>
+        </div>
+
+        <div class="stem stem-top-blue blue-flower">
+            <div class="leaf l-right" style="bottom: 50px;"></div>
+            <div class="flower-head">
+                <div class="petal p-1"></div><div class="petal p-2"></div><div class="petal p-3"></div>
+                <div class="petal p-4"></div><div class="petal p-5"></div>
+                <div class="center-gold"></div>
+            </div>
+        </div>
+
+        <div class="stem stem-small-red red-flower">
+            <div class="leaf l-right" style="top: 50px;"></div>
+            <div class="flower-head">
+                <div class="petal p-1"></div><div class="petal p-2"></div><div class="petal p-3"></div>
+                <div class="center-gold"></div>
+            </div>
+        </div>
+
+        <div class="stem stem-small-blue blue-flower">
+            <div class="leaf l-left" style="top: 60px;"></div>
+            <div class="flower-head">
+                <div class="petal p-1"></div><div class="petal p-2"></div><div class="petal p-3"></div>
+                <div class="center-gold"></div>
+            </div>
+        </div>
+
+    </div>
+//
+
+    <div class="love-card">
+        <h1>Mi leilita mi turron</h1>
+        <p class="subtitle"> Leilita linda quiero q sepas que te amo un chingo mas de lo que pueda expresarme con palabras. a pasar de los dias me enamoro mas de ti, amo tus chiflaeras, tu forma de ser y la manera q me haces sentir ;) te amo mucho por quien eres y por todos los momentos q vivimos juntos eres la persona q siempre soñe tener a mi lado y espero q nunca olvides que pase lo que pase nunca va a cambiar la manera que te amo ni la fomra en qeu te veo, siempre seras esa hermosa persona de q me enamore y me enamora todos los dias gracias x hacerme mi vida mas bonita como esa sonrisita tuya </p>
+    </div>
+//
+
+    <script>
+        // Sistema dinámico de esporas de luz flotantes
+        const bg = document.getElementById('universeBg');
+        const colorPalette = ['#ff2957', '#4364f7', '#ffdf00', '#ffffff'];
+
+        for (let i = 0; i < 65; i++) {
+            const light = document.createElement('div');
+            light.classList.add('magic-light');
+            
+            const size = Math.random() * 4 + 2;
+            light.style.width = `${size}px`;
+            light.style.height = `${size}px`;
+            light.style.left = `${Math.random() * 100}vw`;
+            
+            light.style.animationDelay = `${Math.random() * 7}s`;
+            light.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            
+            const randomColor = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+            light.style.background = randomColor;
+            light.style.boxShadow = `0 0 12px ${randomColor}`;
+
+            bg.appendChild(light);
+        }
+    </script>
+</body>
+</html>
